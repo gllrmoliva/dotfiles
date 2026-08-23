@@ -32,13 +32,10 @@
           "id": "omarchy.tray"
         },
         {
-          "id": "b.omadoro"
+          "id": "local.opencode-go"
         },
         {
           "id": "omarchy.tailscale"
-        },
-        {
-          "id": "omarchy.agents"
         },
         {
           "id": "omarchy.bluetooth"
