@@ -14,10 +14,12 @@ opt.softtabstop = 4  -- Espacios insertados o borrados al pulsar Tab/Backspace.
 opt.shiftwidth = 4   -- Ancho usado por >>, << y la indentacion automatica.
 opt.expandtab = true -- Inserta espacios en lugar de tabuladores reales.
 opt.autoindent = true
+opt.colorcolumn = "100"
 
 -- Interfaz general.
 opt.mouse = "a"          -- Permite usar el raton en todos los modos.
 opt.termguicolors = true -- Habilita colores de 24 bits.
+
 
 -- LazyVim mantiene el autoformato disponible bajo demanda, pero no formatea
 -- automaticamente al guardar porque esa era la preferencia personal.
