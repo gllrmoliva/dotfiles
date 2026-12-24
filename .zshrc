@@ -1,63 +1,49 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+# Keep user-installed tools on PATH without duplicating entries.
+typeset -U path
+path=("$HOME/.local/bin" "${path[@]}")
+
+# Local environment variables and secrets are not tracked.
+[[ ! -r "$HOME/.zsh_secrets" ]] || source "$HOME/.zsh_secrets"
+
+# Use Neovim locally and over SSH when available, with a portable fallback.
+if (( $+commands[nvim] )); then
+  export EDITOR=nvim
+elif (( $+commands[vi] )); then
+  export EDITOR=vi
 fi
+[[ -z ${EDITOR:-} ]] || export VISUAL="$EDITOR"
 
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
-
-# Path to your Oh My Zsh installation.
+# Prefer Powerlevel10k in Zsh when installed; keep Starship as a fallback.
 export ZSH="$HOME/.oh-my-zsh"
-
-# Set name of the theme to load --- if set to "random", it will
-# load a random theme each time Oh My Zsh is loaded, in which case,
-# to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="powerlevel10k/powerlevel10k"
-
-
-# Which plugins would you like to load?
-# Standard plugins can be found in $ZSH/plugins/
-# Custom plugins may be added to $ZSH_CUSTOM/plugins/
-# Example format: plugins=(rails git textmate ruby lighthouse)
-# Add wisely, as too many plugins slow down shell startup.
-plugins=( git
-  zsh-autosuggestions
-)
-
-source $ZSH/oh-my-zsh.sh
-
-# this activate the highlighting
-source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-# Preferred editor for local and remote sessions
-if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='vim'
-else
-  export EDITOR='nvim'
+ZSH_THEME=""
+if [[ -r "$ZSH/oh-my-zsh.sh" ]]; then
+  zsh_custom=${ZSH_CUSTOM:-$ZSH/custom}
+  if [[ -r "$zsh_custom/themes/powerlevel10k/powerlevel10k.zsh-theme" ]]; then
+    ZSH_THEME="powerlevel10k/powerlevel10k"
+    typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
+    typeset -g POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true
+    p10k_cache="${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+    [[ ! -r "$p10k_cache" ]] || source "$p10k_cache"
+    unset p10k_cache
+  fi
+  plugins=(git)
+  if [[ -r "$zsh_custom/plugins/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh" ||
+        -r "$ZSH/plugins/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh" ]]; then
+    plugins+=(zsh-autosuggestions)
+  fi
+  unset zsh_custom
+  source "$ZSH/oh-my-zsh.sh"
 fi
 
-
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-export EDITOR="nvim"
-
-# Load global environment variables
-if [ -f ~/.zsh_secrets ]; then
-  source ~/.zsh_secrets
+if (( $+functions[p10k] )); then
+  p10k_config="${ZDOTDIR:-$HOME}/.p10k.zsh"
+  [[ ! -r "$p10k_config" ]] || source "$p10k_config"
+  unset p10k_config
+elif (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
 fi
 
-
-typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
-
-# Make user-installed commands available without a generated env script.
-if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
-  export PATH="$HOME/.local/bin:$PATH"
-fi
-
-# opencode
-export PATH=/home/gllrm/.opencode/bin:$PATH
-
+# Syntax highlighting must load after other widgets and plugins.
+highlighting=/usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+[[ ! -r "$highlighting" ]] || source "$highlighting"
+unset highlighting

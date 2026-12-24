@@ -6,6 +6,25 @@ return {
 		priority = 1000,
 		config = function()
 			local transparency_file = vim.fn.stdpath("config") .. "/plugin/after/transparency.lua"
+			local state_home = vim.env.XDG_STATE_HOME
+			if not state_home or state_home == "" then
+				state_home = vim.fn.expand("~/.local/state")
+			end
+			local current = state_home .. "/omarchy/current"
+			if vim.fn.isdirectory(current) == 1 then
+				local watcher = assert(vim.uv.new_fs_event())
+				local started = watcher:start(current, {}, vim.schedule_wrap(function(err, file)
+					if not err and file == "theme.generation" then
+						require("lazy.core.plugin").load()
+						vim.api.nvim_exec_autocmds("User", { pattern = "LazyReload", modeline = false })
+					end
+				end))
+				if started then
+					vim.api.nvim_create_autocmd("VimLeavePre", { once = true, callback = function() watcher:close() end })
+				else
+					watcher:close()
+				end
+			end
 
 			vim.api.nvim_create_autocmd("User", {
 				pattern = "LazyReload",

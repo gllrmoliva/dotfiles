@@ -15,9 +15,16 @@ _darcs
 ^/README.*
 ^/LICENSE.*
 ^/COPYING
+^/setup$
+.*\.bak\..*
 
 # Reference config, not part of the live installation.
 ^/omarchy_new_default config$
+
+# Bootstrap seeds mutable Omarchy settings and links individual themes/plugins
+# as directories. Stow only handles the static files listed here.
+^/\.config/omarchy/(?!(?:branding|extensions|hooks)(?:/|$))[^/]+$
+__pycache__
 
 # Herdr stores live session state alongside config.toml.
 ^/\.config/herdr/(?!config\.toml$)[^/]+$

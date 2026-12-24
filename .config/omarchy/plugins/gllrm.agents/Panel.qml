@@ -1662,11 +1662,10 @@ Panel {
     return best
   }
 
-  function barQuotaFor(lines, agent) {
-    if (!agent) return ""
+  function barQuotaFor(lines, providerId) {
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i]
-      if (harnessFor(line) !== agent || (line.account && line.account.active !== true)) continue
+      if (line.providerId !== providerId || (line.account && line.account.active !== true)) continue
 
       var labels = []
       var limits = line.limits || []
@@ -2177,7 +2176,8 @@ Panel {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: vertical ? "" : root.barQuotaFor(usage.panelProviders, usage.defaultAgent)
+    // Codex quota belongs to the ChatGPT account, not the default launcher.
+    text: vertical ? "" : root.barQuotaFor(usage.panelProviders, "codex")
     active: root.alarming
     onPressed: function(buttonCode) {
       if (buttonCode === Qt.RightButton) root.launchAgent()

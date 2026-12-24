@@ -1,0 +1,5 @@
+#!/usr/bin/bash
+# List archive contents without extracting or modifying anything.
+set -o pipefail
+(( $# == 1 )) || exit 2
+7z l -- "$1" </dev/null 2>&1 | LESS= LESSSECURE=1 less

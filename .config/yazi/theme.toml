@@ -1,2 +1,42 @@
-[flavor]
-dark = "kanagawa-paper"
+# Match Omarchy's Gllrm Custom palette, without a third-party flavor.
+[mgr]
+cwd = { fg = "#FFB69C", bold = true }
+hovered = { fg = "#FEF8F0", bg = "#4A3128", bold = true }
+preview_hovered = { underline = true }
+find_keyword = { fg = "#090706", bg = "#E3C272", bold = true }
+find_position = { fg = "#A38C7A", italic = true }
+marker_copied = { fg = "#8FBA7F", bg = "#8FBA7F" }
+marker_cut = { fg = "#E36C73", bg = "#E36C73" }
+marker_marked = { fg = "#78BDB1", bg = "#78BDB1" }
+marker_selected = { fg = "#FFB69C", bg = "#FFB69C" }
+border_style = { fg = "#A38C7A" }
+
+[tabs]
+active = { fg = "#090706", bg = "#FFB69C", bold = true }
+inactive = { fg = "#BEA48D", bg = "#100D0C" }
+
+[mode]
+normal_main = { fg = "#090706", bg = "#FFB69C", bold = true }
+normal_alt = { fg = "#FFB69C", bg = "#100D0C" }
+select_main = { fg = "#090706", bg = "#78BDB1", bold = true }
+select_alt = { fg = "#78BDB1", bg = "#100D0C" }
+unset_main = { fg = "#090706", bg = "#E3C272", bold = true }
+unset_alt = { fg = "#E3C272", bg = "#100D0C" }
+
+[status]
+overall = { fg = "#F2E3D2" }
+perm_type = { fg = "#82AEDB" }
+perm_read = { fg = "#E3C272" }
+perm_write = { fg = "#E36C73" }
+perm_exec = { fg = "#8FBA7F" }
+perm_sep = { fg = "#A38C7A" }
+
+[input]
+border = { fg = "#FFB69C" }
+value = { fg = "#F2E3D2" }
+selected = { fg = "#FEF8F0", bg = "#4A3128" }
+
+[notify]
+title_info = { fg = "#82AEDB" }
+title_warn = { fg = "#E3C272" }
+title_error = { fg = "#E36C73" }

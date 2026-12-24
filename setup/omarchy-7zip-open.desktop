@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=7-Zip
+Comment=List the contents of an archive in a terminal
+Exec=omarchy-7zip-open %f
+TryExec=omarchy-7zip-open
+Icon=package-x-generic
+Terminal=true
+NoDisplay=true
+MimeType=application/zip;application/x-7z-compressed;application/x-tar;application/gzip;application/x-compressed-tar;

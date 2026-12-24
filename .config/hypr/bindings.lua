@@ -27,6 +27,13 @@
 -- o.bind("SUPER + SHIFT + S", nil, "omarchy-capture-screenshot")
 -- o.bind("SUPER + PERIOD", nil, "omarchy-shell shell toggle omarchy.emojis")
 
+-- Drop shortcuts for apps and web services not used on this machine.
+hl.unbind("SUPER + SHIFT + C")       -- HEY Calendar
+hl.unbind("SUPER + SHIFT + E")       -- HEY inbox
+hl.unbind("SUPER + SHIFT + ALT + E") -- HEY compose; restore when a mail handler is chosen
+hl.unbind("SUPER + SHIFT + G")       -- Signal installer
+hl.unbind("SUPER + SHIFT + O")       -- Obsidian
+
 -- Keep F9 as an additional push-to-talk key.
 if o.dictation_installed and o.dictation_installed() then
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")

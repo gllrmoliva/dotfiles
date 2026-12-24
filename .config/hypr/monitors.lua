@@ -22,9 +22,7 @@ hl.monitor({output = "HDMI-A-1",
             -- disabled = true,
 })
 
--- Workspaces to monitors
-hl.workspace_rule({ workspace = "r[1-3]", monitor = "eDP-1" })
-hl.workspace_rule({ workspace = "1", monitor = "eDP-1", default = true })
-
-hl.workspace_rule({ workspace = "r[4-6]", monitor = "HDMI-A-1" })
-hl.workspace_rule({ workspace = "4", monitor = "HDMI-A-1", default = true })
+-- Leave workspace placement to Omarchy's per-monitor workspace manager.
+-- Each display has slots 1–10 (including 4–6 on the undocked laptop).
+-- It moves occupied workspaces off a disconnected display and restores them
+-- when that display returns. Hard-coded global workspace IDs fight that logic.

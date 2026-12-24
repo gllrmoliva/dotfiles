@@ -1,12 +1,15 @@
 [opener]
-okular = [
-    { run = "okular %s", orphan = true, for = "unix" },
+desktop = [
+    { run = "xdg-open %s1", desc = "Open with desktop default", orphan = true, for = "linux" },
 ]
 
 [open]
 prepend_rules = [
-    # Match by MIME type
-    { mime = "application/pdf", use = "okular" },
-    { mime = "application/epub+zip", use = "okular" },
-    { mime = "image/vnd.djvu", use = "okular" },
+    { mime = "application/pdf", use = "desktop" },
+    { mime = "application/epub+zip", use = "desktop" },
+    { mime = "image/vnd.djvu", use = "desktop" },
+    { url = "*.{doc,dot,docx,dotx,docm,dotm,odt,ott,fodt,rtf}", use = "desktop" },
+    { url = "*.{xls,xlsx,xlsm,xlsb,xltx,xltm,ods,ots,fods,csv,tsv}", use = "desktop" },
+    { url = "*.{ppt,pptx,pptm,ppsx,ppsm,potx,potm,sldx,odp,otp,fodp}", use = "desktop" },
+    { url = "*.{zip,7z,tar,gz,tgz}", use = "desktop" },
 ]
