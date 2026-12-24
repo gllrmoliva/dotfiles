@@ -1,0 +1,3 @@
+[submodule ".config/omarchy/plugins/io.github.mattwolfgang.clock"]
+	path = .config/omarchy/plugins/io.github.mattwolfgang.clock
+	url = https://github.com/mattwolfgang/omarchy-clock

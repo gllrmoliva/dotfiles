@@ -4,20 +4,24 @@
     "layout": {
       "center": [
         {
+          "id": "omarchy.weather"
+        }
+      ],
+      "centerBegin": [
+        {
+          "id": "omarchy.indicators"
+        },
+        {
           "format": "ddd d MMM HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
           "id": "io.github.mattwolfgang.clock",
           "verticalFormat": "HH\n—\nmm"
         }
       ],
-      "centerBegin": [
-        {
-          "id": "omarchy.indicators"
-        }
-      ],
       "centerEnd": [
         {
-          "id": "omarchy.weather"
+          "id": "gllrm.agents",
+          "refreshIntervalSec": "60"
         },
         {
           "id": "omarchy.system-update"
@@ -33,10 +37,10 @@
           "id": "omarchy.tray"
         },
         {
-          "id": "omarchy.keyboard-layout"
+          "id": "omarchy.camera"
         },
         {
-          "id": "mryll.codexbar"
+          "id": "omarchy.keyboard-layout"
         },
         {
           "id": "omarchy.tailscale"

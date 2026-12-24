@@ -15,7 +15,11 @@ Ensure you have the following installed on your system
 ```bash
 git clone https://github.com/gllrmoliva/dotfiles.git
 cd dotfiles
+git submodule update --init -- .config/omarchy/plugins/io.github.mattwolfgang.clock
 ```
+
+The clock uses the pinned submodule revision. The custom agents widget ships in
+the dotfiles and uses the installed Omarchy shell and its agent usage service.
 
 3. Use GNU stow to create symlinks
 
