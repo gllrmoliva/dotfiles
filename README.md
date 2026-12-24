@@ -26,8 +26,18 @@ back up or merge those files before trying again.
 and theme are linked. `shell.json`, `shell.toml` (including shell text size),
 and the selected agent/dictation defaults are seeded as local files, so later
 changes from the desktop don't write into the
-checkout. To keep those changes in the dotfiles, copy them back deliberately.
-This also migrates an older install that used plain `stow .`.
+checkout. To save the current bar layout, copy `~/.config/omarchy/shell.json`
+to `.config/omarchy/shell.json` in this repository and commit it. To restore
+the last committed layout, run:
+
+```bash
+bash ~/dotfiles/setup/restore-omarchy-bar.sh
+```
+
+This backs up the current shell configuration under `~/.local/state/dotfiles/`
+(or `$XDG_STATE_HOME/dotfiles/`) before restoring it. It restores all shell
+settings in that file, including dock and idle settings, not only the bar.
+The installer also migrates an older install that used plain `stow .`.
 
 The canonical wallpapers are in
 `.config/omarchy/themes/gllrm-custom/backgrounds/`. `~/backgrounds` provides
