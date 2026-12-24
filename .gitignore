@@ -1,3 +1,4 @@
 .zsh_secrets
 /.config/omarchy/defaults/dictation.lock
 /.config/omarchy/shell.json.bak.*
+/omarchy_new_default config/defaults/dictation.lock

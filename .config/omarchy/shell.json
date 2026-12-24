@@ -64,7 +64,11 @@
           "id": "omarchy.power"
         }
       ],
-      "tray": []
+      "tray": [
+        {
+          "id": "superwhisper.panel"
+        }
+      ]
     },
     "position": "top"
   },
@@ -91,10 +95,6 @@
     "lock": 300,
     "screensaver": 150
   },
-  "plugins": [
-    {
-      "id": "io.voxtype.settings"
-    }
-  ],
+  "plugins": [],
   "version": 1
 }

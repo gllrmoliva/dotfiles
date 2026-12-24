@@ -53,7 +53,10 @@ fi
 
 typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
 
-. "$HOME/.local/share/../bin/env"
+# Make user-installed commands available without a generated env script.
+if [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+  export PATH="$HOME/.local/bin:$PATH"
+fi
 
 # opencode
 export PATH=/home/gllrm/.opencode/bin:$PATH
