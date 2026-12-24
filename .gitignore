@@ -4,3 +4,7 @@
 /omarchy_new_default config/defaults/dictation.lock
 /.config/herdr/*
 !/.config/herdr/config.toml
+/.pi/*
+!/.pi/agent/
+/.pi/agent/*
+!/.pi/agent/settings.json

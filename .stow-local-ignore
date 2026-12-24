@@ -21,3 +21,7 @@ _darcs
 
 # Herdr stores live session state alongside config.toml.
 ^/\.config/herdr/(?!config\.toml$)[^/]+$
+
+# Pi credentials, extensions, and session history stay outside the repository.
+^/\.pi/(?!agent$)[^/]+$
+^/\.pi/agent/(?!settings\.json$)[^/]+$

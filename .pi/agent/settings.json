@@ -1,0 +1,16 @@
+{
+  "collapseChangelog": true,
+  "quietStartup": true,
+  "extensions": [
+    "-extensions/omarchy/extensions/backdrop.ts"
+  ],
+  "theme": "omarchy-system",
+  "lastChangelogVersion": "1.11.0",
+  "defaultProvider": "openai-codex",
+  "defaultModel": "gpt-6.2-sol",
+  "enabledModels": [
+    "openai-codex/gpt-6.2-sol",
+    "openai-codex/gpt-6.3-astra",
+    "openai-codex/gpt-6.1-terra"
+  ]
+}
