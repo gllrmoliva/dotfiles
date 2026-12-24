@@ -15,6 +15,8 @@ Panel {
   ipcTarget: "omarchy.agents"
   manageIpc: false
 
+  Commons.Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
+
   // Items inside the panel's lazily built content, null until it first
   // opens. Code inside the content reaches its own ids directly.
   readonly property Item panelFlick: panel.loadedContent ? panel.loadedContent.panelFlick : null
@@ -1675,15 +1677,10 @@ Panel {
         var window = limitWindow(entry.label, entry.percent, entry.resetsAt, entry.title)
         if (scopedPart(window.title)) continue
 
-        var name = window.title === "Weekly" ? "W" : windowDisplayTitle(window.title)
-        if (window.title === "Session") {
-          var mins = windowSpanMs(entry.label) / 60000
-          if (mins > 0) {
-            var hours = mins % 60 === 0
-            name = Commons.I18n.formatNumber(hours ? mins / 60 : mins) + (hours ? "h" : "m")
-          }
-        }
-        labels.push(name + " " + Commons.I18n.formatNumber(Math.round(window.percent * 100)) + "%")
+        // Show remaining quota and reset time without extra icons.
+        var remaining = Math.round(100 * (1 - root.clamp(window.percent, 0, 1)))
+        var reset = barResetCountdown(resetMsFor(window))
+        labels.push(Commons.I18n.formatNumber(remaining) + "%" + (reset === "" ? "" : " " + reset))
       }
       return labels.join(" · ")
     }
@@ -1694,6 +1691,17 @@ Panel {
     if (!w || w.resetAt === "") return -1
     var ms = new Date(w.resetAt).getTime()
     return isFinite(ms) ? ms - root.nowMs : -1
+  }
+
+  function barResetCountdown(ms) {
+    if (!(ms > 0)) return ""
+    var number = Commons.I18n.formatNumber
+    var minutes = Math.ceil(ms / 60000)
+    var hours = Math.floor(minutes / 60)
+    var days = Math.floor(hours / 24)
+    if (days > 0) return number(days) + "d" + (hours % 24 ? number(hours % 24) + "h" : "")
+    if (hours > 0) return number(hours) + "h" + (minutes % 60 ? number(minutes % 60) + "m" : "")
+    return number(minutes) + "m"
   }
 
   function formatDuration(ms) {
@@ -2178,6 +2186,7 @@ Panel {
     bar: root.bar
     // Codex quota belongs to the ChatGPT account, not the default launcher.
     text: vertical ? "" : root.barQuotaFor(usage.panelProviders, "codex")
+    tooltipText: text !== "" ? strings.t("codexQuotaRemaining") : ""
     active: root.alarming
     onPressed: function(buttonCode) {
       if (buttonCode === Qt.RightButton) root.launchAgent()

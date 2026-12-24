@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "gllrm.performance",
+  "name": "Performance",
+  "version": "1.0.0",
+  "author": "gllrm",
+  "description": "CPU, memory and processor temperature",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": { "displayName": "Performance", "description": "CPU, memory and processor temperature", "category": "System", "allowMultiple": false, "defaultSection": "left" }
+}

@@ -43,12 +43,6 @@
           "id": "omarchy.keyboard-layout"
         },
         {
-          "id": "omarchy.tailscale"
-        },
-        {
-          "id": "omarchy.bluetooth"
-        },
-        {
           "id": "omarchy.network"
         },
         {
@@ -61,12 +55,22 @@
           "id": "omarchy.monitor"
         },
         {
-          "id": "omarchy.power"
+          "id": "gllrm.power",
+          "showPercentage": true
+        },
+        {
+          "id": "gllrm.performance"
         }
       ],
       "tray": [
         {
           "id": "superwhisper.panel"
+        },
+        {
+          "id": "omarchy.tailscale"
+        },
+        {
+          "id": "omarchy.bluetooth"
         }
       ]
     },
