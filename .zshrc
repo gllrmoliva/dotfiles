@@ -39,6 +39,8 @@ if (( $+functions[p10k] )); then
   p10k_config="${ZDOTDIR:-$HOME}/.p10k.zsh"
   [[ ! -r "$p10k_config" ]] || source "$p10k_config"
   unset p10k_config
+  # Show only the username in the local prompt; keep the hostname over SSH.
+  typeset -g POWERLEVEL9K_CONTEXT_DEFAULT_TEMPLATE='%n'
 elif (( $+commands[starship] )); then
   eval "$(starship init zsh)"
 fi
