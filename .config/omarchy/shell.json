@@ -1,15 +1,28 @@
 {
   "bar": {
+    "background": "none",
     "layout": {
       "center": [
         {
-          "format": "dddd HH:mm",
+          "format": "ddd d MMM HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
           "id": "io.github.mattwolfgang.clock",
           "verticalFormat": "HH\n—\nmm"
         }
-
-            ],
+      ],
+      "centerBegin": [
+        {
+          "id": "omarchy.indicators"
+        }
+      ],
+      "centerEnd": [
+        {
+          "id": "omarchy.weather"
+        },
+        {
+          "id": "omarchy.system-update"
+        }
+      ],
       "left": [
         {
           "id": "omarchy.workspaces"
@@ -35,6 +48,9 @@
           "id": "omarchy.network"
         },
         {
+          "id": "omarchy.mv7plus"
+        },
+        {
           "id": "omarchy.audio"
         },
         {
@@ -44,59 +60,37 @@
           "id": "omarchy.power"
         }
       ],
-      "centerBegin": [
-        {
-          "id": "omarchy.indicators"
-        }
-      ],
-      "centerEnd": [
-        {
-          "id": "omarchy.elsewhen",
-          "cities": [
-            {
-              "name": "Santiago",
-              "zone": "America/Santiago"
-            },
-            {
-              "name": "London",
-              "zone": "Europe/London"
-            },
-            {
-              "name": "Dubai",
-              "zone": "Asia/Dubai"
-            },
-            {
-              "name": "Tokyo",
-              "zone": "Asia/Tokyo"
-            },
-            {
-              "name": "Los Angeles",
-              "zone": "America/Los_Angeles"
-            }
-          ]
-        },
-        {
-          "id": "omarchy.weather"
-        },
-        {
-          "id": "omarchy.system-update"
-        }
-      ],
       "tray": []
     },
-    "position": "top",
-    "transparent": false
+    "position": "top"
+  },
+  "cloneSourceRestores": [
+    "io.github.mattwolfgang.clock"
+  ],
+  "disabledPlugins": [
+    "omarchy.clock"
+  ],
+  "dock": {
+    "pinned": [
+      "folio",
+      "omarchy-browser",
+      "omarchy-terminal",
+      "omacalc",
+      "omawrite",
+      "cliamp",
+      "Game Vibes",
+      "omarchy-agent"
+    ],
+    "visibility": "hidden"
   },
   "idle": {
     "lock": 300,
     "screensaver": 150
   },
-  "plugins": [],
-  "version": 1,
-  "disabledPlugins": [
-    "omarchy.clock"
+  "plugins": [
+    {
+      "id": "io.voxtype.settings"
+    }
   ],
-  "cloneSourceRestores": [
-    "io.github.mattwolfgang.clock"
-  ]
+  "version": 1
 }

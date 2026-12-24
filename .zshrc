@@ -54,3 +54,7 @@ fi
 typeset -g POWERLEVEL9K_INSTANT_PROMPT=quiet
 
 . "$HOME/.local/share/../bin/env"
+
+# opencode
+export PATH=/home/gllrm/.opencode/bin:$PATH
+

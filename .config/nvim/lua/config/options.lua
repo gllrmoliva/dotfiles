@@ -35,6 +35,9 @@ end
 opt.wrap = true
 opt.linebreak = true
 
+opt.spelllang = { "es", "en" }
+opt.spell = true
+
 
 -- Esta configuracion conserva el soporte especial de tmux, SSH y Herdr.
 require("config.remote_clipboard").setup()
