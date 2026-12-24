@@ -21,8 +21,11 @@ git submodule update --init -- .config/omarchy/plugins/io.github.mattwolfgang.cl
 The clock uses the pinned submodule revision. The custom agents widget ships in
 the dotfiles and uses the installed Omarchy shell and its agent usage service.
 
-3. Use GNU stow to create symlinks
+3. Use GNU Stow to create symlinks. Create Herdr's directory first so Stow
+   links `config.toml` without sending sockets, logs, and session state into the
+   repository.
 
 ```bash
+mkdir -p ~/.config/herdr
 stow .
 ```

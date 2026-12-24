@@ -11,15 +11,9 @@ return {
 		lazy = true,
 		priority = 1000,
 	},
-	-- Name and branch must match Omarchy 4's generated theme spec
-	-- (default/themed/neovim.lua.tpl). lazy merges specs by url and lets an
-	-- explicit name rename the merged plugin, so a bare "bjarneo/aether.nvim"
-	-- here builds the cache into lazy/aether.nvim while every aether-themed
-	-- Omarchy 4 install renames it to lazy/aether at runtime -- a directory the
-	-- package never shipped. That cost a network clone on first launch, and the
-	-- theme fell back to tokyonight until nvim was restarted.
+	-- Match Omarchy's generated spec so Lazy merges both into one plugin.
 	{
-		"bjarneo/aether.nvim",
+		"omacom/aether.nvim",
 		branch = "v3",
 		name = "aether",
 		lazy = true,
