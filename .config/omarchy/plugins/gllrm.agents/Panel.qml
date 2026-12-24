@@ -2318,7 +2318,7 @@ Panel {
                   id: agentsGlyph
                   visible: !root.setupShown
                   textFormat: Text.PlainText
-                  text: button.text
+                  text: "󰚩"
                   color: root.foreground
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.display
